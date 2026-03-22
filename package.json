@@ -1,0 +1,22 @@
+{
+  "name": "jkp-pixel",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Landing page para JKP.PIXEL — Publicidad Gráfica, Señalética y Wrapping Vehicular en Temuco.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "5.6.1",
+    "@astrojs/sitemap": "^3.3.0",
+    "@astrojs/check": "^0.9.0",
+    "typescript": "^5.7.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.18",
+    "tailwindcss": "4.1.18"
+  }
+}

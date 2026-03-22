@@ -1,0 +1,177 @@
+---
+// src/components/Footer.astro
+// Footer con banner de fondo, overlay para contraste dark/light
+
+import { siteConfig } from '@config/site';
+---
+
+<footer class="footer-base">
+  <!-- Background image -->
+  <div class="footer-bg" aria-hidden="true">
+    <img src="/footer.webp" alt="" class="footer-bg-img" loading="lazy" />
+    <div class="footer-overlay"></div>
+  </div>
+
+  <div class="footer-content max-w-5xl mx-auto px-4 md:px-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Col 1: Logo + descripción -->
+      <div>
+        <p class="text-sm font-semibold tracking-widest mb-2 footer-heading">
+          {siteConfig.name}
+        </p>
+        <p class="text-xs leading-relaxed footer-body">
+          {siteConfig.tagline} en Temuco y el sur de Chile.
+        </p>
+      </div>
+
+      <!-- Col 2: Nav links -->
+      <div>
+        <p class="text-xs font-semibold mb-3 uppercase tracking-wider footer-heading">
+          Navegación
+        </p>
+        <nav class="flex flex-col gap-1.5">
+          {siteConfig.nav.map((item) => (
+            <a href={item.href} class="text-xs transition-colors duration-200 footer-link">
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+
+      <!-- Col 3: Contacto -->
+      <div>
+        <p class="text-xs font-semibold mb-3 uppercase tracking-wider footer-heading">
+          Contacto
+        </p>
+        <div class="flex flex-col gap-1.5 text-xs">
+          <a href={`tel:${siteConfig.phone.replace(/\s/g, '')}`} class="footer-link transition-colors">
+            {siteConfig.phone}
+          </a>
+          <a href={`mailto:${siteConfig.email}`} class="footer-link transition-colors">
+            {siteConfig.email}
+          </a>
+          <a href="https://www.google.com/maps/search/?api=1&query=San+Martin+02140+Temuco+Chile" target="_blank" rel="noopener" class="footer-link transition-colors inline-flex items-center gap-1.5">
+           <svg class="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/>
+          </svg>
+            {siteConfig.address}
+         </a>
+          <p class="footer-body">{siteConfig.hours}</p>
+        </div>
+
+        <!-- Redes sociales -->
+        <div class="flex gap-3 mt-3">
+          {siteConfig.social.instagram && (
+            <a href={siteConfig.social.instagram} target="_blank" rel="noopener" class="text-xs footer-link transition-colors" aria-label="Instagram">
+              Instagram
+            </a>
+          )}
+          {siteConfig.social.facebook && (
+            <a href={siteConfig.social.facebook} target="_blank" rel="noopener" class="text-xs footer-link transition-colors" aria-label="Facebook">
+              Facebook
+            </a>
+          )}
+          {siteConfig.social.linkedin && (
+            <a href={siteConfig.social.linkedin} target="_blank" rel="noopener" class="text-xs footer-link transition-colors" aria-label="LinkedIn">
+              LinkedIn
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="footer-copyright">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] footer-body">
+        <p>&copy; {new Date().getFullYear()} {siteConfig.name} — {siteConfig.tagline} en Temuco, Chile.</p>
+        <p>
+          Desarrollado por <a href="https://dataimpulsa.cl" target="_blank" rel="noopener" class="footer-link transition-colors">DatAImpulsa</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer-base {
+    position: relative;
+    padding: 3rem 0 2rem;
+    overflow: hidden;
+  }
+
+  /* Background image */
+  .footer-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .footer-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  /* Dark mode overlay: oscuro para texto blanco */
+  .footer-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(9, 9, 11, 0.88) 0%,
+      rgba(9, 9, 11, 0.92) 100%
+    );
+  }
+
+  /* Light mode overlay: más claro, semi-transparente */
+  :global(html.light) .footer-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.85) 0%,
+      rgba(255, 255, 255, 0.92) 100%
+    );
+  }
+
+  /* Content above overlay */
+  .footer-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Dark mode text (default) */
+  .footer-heading {
+    color: #FAFAFA;
+  }
+  .footer-body {
+    color: rgba(255, 255, 255, 0.6);
+  }
+  .footer-link {
+    color: rgba(255, 255, 255, 0.6);
+  }
+  .footer-link:hover {
+    color: var(--color-brand-500);
+  }
+
+  /* Light mode text */
+  :global(html.light) .footer-heading {
+    color: #09090B;
+  }
+  :global(html.light) .footer-body {
+    color: rgba(9, 9, 11, 0.6);
+  }
+  :global(html.light) .footer-link {
+    color: rgba(9, 9, 11, 0.55);
+  }
+  :global(html.light) .footer-link:hover {
+    color: var(--color-brand-600);
+  }
+
+  .footer-copyright {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  :global(html.light) .footer-copyright {
+    border-top-color: rgba(9, 9, 11, 0.1);
+  }
+</style>

@@ -1,0 +1,39 @@
+---
+// src/components/LogoMarquee.astro
+// Strip de logos/clientes en scroll infinito — estilo Hive
+
+// Placeholder: nombres de instituciones/clientes que JKP.PIXEL ha atendido
+const clients = [
+  'Corte de Apelaciones',
+  'Centro Cultural Lautaro',
+  'Kérastase',
+  'Full Plagas',
+  'Retail Nacional',
+  'Municipalidades',
+];
+---
+
+<section
+  class="py-8 overflow-hidden"
+  style="background-color: var(--bg-base); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);"
+  aria-label="Clientes destacados"
+>
+  <div class="relative">
+    <!-- Fade edges -->
+    <div class="absolute left-0 top-0 bottom-0 w-16 z-10" style="background: linear-gradient(to right, var(--bg-base), transparent);"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-16 z-10" style="background: linear-gradient(to left, var(--bg-base), transparent);"></div>
+
+    <!-- Marquee track -->
+    <div class="marquee-track flex items-center gap-12 whitespace-nowrap w-max">
+      {/* Duplicamos el array para el loop infinito */}
+      {[...clients, ...clients].map((client) => (
+        <span
+          class="text-xs font-medium tracking-wider uppercase opacity-40"
+          style="color: var(--text-muted);"
+        >
+          {client}
+        </span>
+      ))}
+    </div>
+  </div>
+</section>

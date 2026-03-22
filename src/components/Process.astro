@@ -1,0 +1,186 @@
+---
+// src/components/Process.astro
+// Timeline horizontal de 5 pasos — hover interactivo con color brand
+
+import { siteConfig } from '@config/site';
+
+const { title, steps } = siteConfig.process;
+---
+
+<section id="proceso" class="process-section">
+  <div class="max-w-5xl mx-auto px-4 md:px-6">
+    <!-- Título -->
+    <div class="mb-10 animate-on-scroll">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-3 process-heading">{title}</h2>
+    </div>
+
+    <!-- Timeline -->
+    <div class="process-timeline">
+      <!-- Línea conectora horizontal (desktop) -->
+      <div class="process-line"></div>
+
+      <div class="process-grid">
+        {steps.map((step, i) => (
+          <div class={`process-step ${i === 0 ? 'is-active' : ''} animate-on-scroll stagger-${i + 1}`} data-step={i}>
+            <!-- Número -->
+            <div class="process-dot">
+              <span>{String(i + 1).padStart(2, '0')}</span>
+            </div>
+            <!-- Contenido -->
+            <div class="process-content">
+              <h3 class="process-step-title">{step.title}</h3>
+              <p class="process-step-desc">{step.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Separador -->
+  <div class="mt-16 mx-auto max-w-5xl px-4 md:px-6">
+    <div class="process-divider"></div>
+  </div>
+</section>
+
+<style>
+  .process-section {
+    padding: 4rem 0 5rem;
+    background-color: var(--bg-surface);
+  }
+  .process-heading {
+    color: var(--text-heading);
+  }
+  .process-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border-default), transparent);
+  }
+
+  /* Grid */
+  .process-timeline {
+    position: relative;
+  }
+  .process-line {
+    display: none;
+  }
+  @media (min-width: 48rem) {
+    .process-line {
+      display: block;
+      position: absolute;
+      top: 1.5rem;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background-color: var(--border-default);
+    }
+  }
+  .process-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  @media (min-width: 48rem) {
+    .process-grid {
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+    }
+  }
+
+  /* Cada paso */
+  .process-step {
+    position: relative;
+    cursor: default;
+    transition: transform 0.3s ease;
+  }
+  @media (min-width: 48rem) {
+    .process-step:hover,
+    .process-step.is-active {
+      transform: translateY(-4px);
+    }
+  }
+
+  /* Dot / número */
+  .process-dot {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    border: 2px solid var(--border-default);
+    background-color: var(--bg-surface);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: all 0.3s ease;
+    margin-bottom: 0.75rem;
+  }
+
+  /* Activo y hover → brand color */
+  .process-step.is-active .process-dot,
+  .process-step:hover .process-dot {
+    border-color: var(--color-brand-600);
+    color: var(--color-brand-500);
+    box-shadow: 0 0 0 4px rgba(229, 62, 41, 0.15);
+  }
+
+  /* Contenido */
+  .process-content {
+    transition: all 0.3s ease;
+    transform-origin: top left;
+  }
+  .process-step.is-active .process-content,
+  .process-step:hover .process-content {
+    transform: scale(1.03);
+  }
+
+  .process-step-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 0.375rem;
+    color: var(--text-heading);
+    transition: color 0.3s;
+  }
+  .process-step.is-active .process-step-title,
+  .process-step:hover .process-step-title {
+    color: var(--color-brand-500);
+  }
+
+  .process-step-desc {
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+    transition: color 0.3s;
+  }
+  .process-step.is-active .process-step-desc,
+  .process-step:hover .process-step-desc {
+    color: var(--text-body);
+  }
+</style>
+
+<script is:inline>
+  (function() {
+    var steps = document.querySelectorAll('.process-step');
+
+    steps.forEach(function(step) {
+      step.addEventListener('mouseenter', function() {
+        // Quitar is-active de todos
+        steps.forEach(function(s) { s.classList.remove('is-active'); });
+        // Poner is-active en el hover
+        step.classList.add('is-active');
+      });
+    });
+
+    // Cuando el mouse sale de toda la sección, volver al paso 1
+    var timeline = document.querySelector('.process-timeline');
+    if (timeline) {
+      timeline.addEventListener('mouseleave', function() {
+        steps.forEach(function(s) { s.classList.remove('is-active'); });
+        if (steps[0]) steps[0].classList.add('is-active');
+      });
+    }
+  })();
+</script>

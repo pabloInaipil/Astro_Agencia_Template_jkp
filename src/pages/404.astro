@@ -1,0 +1,33 @@
+---
+// src/pages/404.astro
+// Página 404 personalizada
+
+import Layout from '@layouts/Layout.astro';
+import { siteConfig } from '@config/site';
+---
+
+<Layout title={`404 — ${siteConfig.name}`} noindex={true}>
+  <div
+    class="min-h-screen flex flex-col items-center justify-center px-4"
+    style="background-color: var(--bg-base);"
+  >
+    <p class="font-mono text-xs tracking-widest mb-4" style="color: var(--text-muted);">
+      ERROR 404
+    </p>
+    <h1 class="text-3xl md:text-4xl font-bold tracking-tight mb-3" style="color: var(--text-heading);">
+      Página no encontrada
+    </h1>
+    <p class="text-sm mb-8" style="color: var(--text-body);">
+      Lo que buscas no existe o fue movido.
+    </p>
+    <a
+      href="/"
+      class="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-brand-600 rounded-full transition-all duration-200 hover:bg-brand-500"
+    >
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M7 16l-4-4m0 0l4-4m-4 4h18" />
+      </svg>
+      Volver al Inicio
+    </a>
+  </div>
+</Layout>

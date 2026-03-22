@@ -1,0 +1,34 @@
+---
+// src/pages/index.astro
+// Página principal — JKP.PIXEL
+// Composición de todas las secciones de la landing page
+
+import Layout from '@layouts/Layout.astro';
+import Header from '@components/Header.astro';
+import Hero from '@components/Hero.astro';
+import LogoMarquee from '@components/LogoMarquee.astro';
+import Services from '@components/Services.astro';
+import Portfolio from '@components/Portfolio.astro';
+import Process from '@components/Process.astro';
+import About from '@components/About.astro';
+import WhyUs from '@components/WhyUs.astro';
+import Contact from '@components/Contact.astro';
+import Footer from '@components/Footer.astro';
+import WhatsAppButton from '@components/WhatsAppButton.astro';
+---
+
+<Layout>
+  <Header />
+  <main>
+    <Hero />
+    <LogoMarquee />
+    <Services />
+    <Portfolio />
+    <Process />
+    <About />
+    <WhyUs />
+    <Contact />
+  </main>
+  <Footer />
+  <WhatsAppButton />
+</Layout>
