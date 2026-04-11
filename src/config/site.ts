@@ -31,7 +31,7 @@ export const siteConfig = {
   meta: {
     title: 'JKP.PIXEL | Publicidad Gráfica, Señalética y Wrapping en Temuco',
     description:
-      'Publicidad gráfica, señalética corporativa, rotulación vehicular y merchandising en Temuco y La Araucanía. +10 años de experiencia. Cotiza en 24 hrs.',
+      'Publicidad gráfica, señalética corporativa, rotulación vehicular y merchandising en Temuco y La Araucanía. 35 años de experiencia. Cotiza en 24 hrs.',
     ogImage: '/images/og-image.jpg',
   },
 
@@ -54,7 +54,7 @@ export const siteConfig = {
     ctaSecondary: 'Ver Nuestros Proyectos',
     stats: [
       { value: '+500', label: 'proyectos ejecutados' },
-      { value: '+10', label: 'años de experiencia' },
+      { value: '+35', label: 'años de experiencia' },
       { value: 'Biobío a Los Lagos', label: 'cobertura regional' },
     ],
   },

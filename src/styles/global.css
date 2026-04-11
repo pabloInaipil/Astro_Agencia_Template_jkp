@@ -76,8 +76,8 @@ html.light {
   --bg-card: var(--color-neutral-100);
   --bg-elevated: var(--color-neutral-200);
   --text-heading: var(--color-neutral-900);
-  --text-body: var(--color-neutral-600);
-  --text-muted: var(--color-neutral-400);
+  --text-body: var(--color-neutral-700);
+  --text-muted: var(--color-neutral-500);
   --border-default: var(--color-neutral-200);
   --border-subtle: var(--color-neutral-100);
 }
